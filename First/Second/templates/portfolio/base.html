@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portfolio - CS Student{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2025082122">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="{% url 'portfolio:home' %}" class="nav-logo">
+                <span class="logo-text">Portfolio</span>
+            </a>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="{% url 'portfolio:home' %}#home" class="nav-link">Home</a>
+                <a href="{% url 'portfolio:home' %}#about" class="nav-link">About</a>
+                <a href="{% url 'portfolio:home' %}#skills" class="nav-link">Skills</a>
+                <a href="{% url 'portfolio:home' %}#projects" class="nav-link">Projects</a>
+                <a href="{% url 'portfolio:contact' %}" class="nav-link">Contact</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                </button>
+            </div>
+            
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Get In Touch</h3>
+                    <p>Let's connect and create something amazing together!</p>
+                    <div class="social-links">
+                        {% if personal_info.github_url %}
+                            <a href="{{ personal_info.github_url }}" target="_blank" class="social-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        {% endif %}
+                        {% if personal_info.linkedin_url %}
+                            <a href="{{ personal_info.linkedin_url }}" target="_blank" class="social-link">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                        {% endif %}
+                        {% if personal_info.email %}
+                            <a href="mailto:{{ personal_info.email }}" class="social-link">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'portfolio:home' %}#home">Home</a></li>
+                        <li><a href="{% url 'portfolio:about' %}">About</a></li>
+                        <li><a href="{% url 'portfolio:skills' %}">Skills</a></li>
+                        <li><a href="{% url 'portfolio:projects' %}">Projects</a></li>
+                        <li><a href="{% url 'portfolio:contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Skills</h3>
+                    <div class="footer-skills">
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">DSA</span>
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">Cloud Computing</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Portfolio. All rights reserved. Built with Django ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    {% load static %}
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

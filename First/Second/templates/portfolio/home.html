@@ -1,0 +1,345 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ personal_info.name }} - Portfolio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-container">
+        <div class="hero-content" data-aos="fade-up">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Hi, I'm <span class="highlight">{{ personal_info.name|default:"Your Name" }}</span>
+                </h1>
+                <h2 class="hero-subtitle typing-text">{{ personal_info.title|default:"Computer Science Student" }}</h2>
+                <p class="hero-description">
+                    {{ personal_info.bio|default:"Passionate CS student specializing in C++, Python, DSA, and core computer science subjects. Currently in my 3rd year, exploring the fascinating world of technology and innovation." }}
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> View My Work
+                    </a>
+                    <a href="{% url 'portfolio:contact' %}" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Get In Touch
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat" data-aos="fade-up" data-aos-delay="200">
+                        <h3>3rd</h3>
+                        <p>Year Student</p>
+                    </div>
+                    <div class="stat" data-aos="fade-up" data-aos-delay="300">
+                        <h3>{{ skills.count }}+</h3>
+                        <p>Skills</p>
+                    </div>
+                    <div class="stat" data-aos="fade-up" data-aos-delay="400">
+                        <h3>{{ featured_projects.count }}+</h3>
+                        <p>Projects</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image" data-aos="fade-left" data-aos-delay="200">
+                <div class="image-container">
+                    {% if personal_info.profile_image %}
+                        <img src="{{ personal_info.profile_image.url }}" alt="{{ personal_info.name }}">
+                    {% else %}
+                        <div class="placeholder-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    {% endif %}
+                    <div class="image-decoration"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-scroll">
+            <a href="#about" class="scroll-indicator">
+                <span>Scroll Down</span>
+                <div class="scroll-arrow">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Get to know me better</p>
+        </div>
+        
+        <div class="about-content">
+            <div class="about-text" data-aos="fade-right">
+                <h3>A Passionate Computer Science Student</h3>
+                <p>
+                    I'm currently in my 3rd year of Computer Science studies, with a strong passion for 
+                    programming and technology. My journey in CS has been exciting, focusing on core subjects 
+                    and practical skills that prepare me for the tech industry.
+                </p>
+                
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <h4>Programming</h4>
+                            <p>Proficient in C++ and Python with strong problem-solving skills</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-item">
+                        <i class="fas fa-brain"></i>
+                        <div>
+                            <h4>Core Subjects</h4>
+                            <p>Strong foundation in OS, CN, DBMS, and emerging technologies</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-item">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <h4>Analytics & ML</h4>
+                            <p>Experience in Business Intelligence and Machine Learning</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-actions">
+                    {% if personal_info.resume_url %}
+                        <a href="{{ personal_info.resume_url }}" class="btn btn-primary" target="_blank">
+                            <i class="fas fa-download"></i> Download CV
+                        </a>
+                    {% endif %}
+                    <a href="{% url 'portfolio:about' %}" class="btn btn-outline">
+                        <i class="fas fa-user"></i> Learn More
+                    </a>
+                </div>
+            </div>
+            
+            <div class="about-image" data-aos="fade-left">
+                <div class="about-card">
+                    <h4>Currently Learning</h4>
+                    <div class="learning-items">
+                        <span class="learning-item">Advanced DSA</span>
+                        <span class="learning-item">Cloud Computing</span>
+                        <span class="learning-item">Machine Learning</span>
+                        <span class="learning-item">System Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="skills">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">My Skills</h2>
+            <p class="section-subtitle">Technologies and subjects I work with</p>
+        </div>
+        
+        <div class="skills-container">
+            {% for skill in skills %}
+                <div class="skill-card" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0|add:100 }}">
+                    <div class="skill-icon">
+                        {% if skill.icon %}
+                            <i class="{{ skill.icon }}"></i>
+                        {% else %}
+                            <i class="fas fa-code"></i>
+                        {% endif %}
+                    </div>
+                    <h3>{{ skill.name }}</h3>
+                    <div class="skill-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-width="{{ skill.proficiency }}%"></div>
+                        </div>
+                        <span class="progress-text">{{ skill.proficiency }}%</span>
+                    </div>
+                    <p class="skill-category">{{ skill.category }}</p>
+                </div>
+            {% empty %}
+                <div class="skills-placeholder">
+                    <div class="skill-card" data-aos="zoom-in">
+                        <div class="skill-icon"><i class="fab fa-cuttlefish"></i></div>
+                        <h3>C++</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+                            <span class="progress-text">85%</span>
+                        </div>
+                        <p class="skill-category">Programming Languages</p>
+                    </div>
+                    
+                    <div class="skill-card" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="skill-icon"><i class="fab fa-python"></i></div>
+                        <h3>Python</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+                            <span class="progress-text">80%</span>
+                        </div>
+                        <p class="skill-category">Programming Languages</p>
+                    </div>
+                    
+                    <div class="skill-card" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="skill-icon"><i class="fas fa-sitemap"></i></div>
+                        <h3>DSA</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar"><div class="progress-fill" data-width="75%"></div></div>
+                            <span class="progress-text">75%</span>
+                        </div>
+                        <p class="skill-category">Core Subjects</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="skills-action" data-aos="fade-up">
+            <a href="{% url 'portfolio:skills' %}" class="btn btn-primary">
+                <i class="fas fa-eye"></i> View All Skills
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="projects">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Some of my recent work</p>
+        </div>
+        
+        <div class="projects-grid">
+            {% for project in featured_projects %}
+                <div class="project-card" data-aos="flip-left" data-aos-delay="{{ forloop.counter0|add:100 }}">
+                    {% if project.image %}
+                        <div class="project-image">
+                            <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                        </div>
+                    {% endif %}
+                    
+                    <div class="project-content">
+                        <h3>{{ project.title }}</h3>
+                        <p>{{ project.short_description }}</p>
+                        
+                        <div class="project-tech">
+                            {% for tech in project.technologies.all|slice:":3" %}
+                                <span class="tech-tag">{{ tech.name }}</span>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="project-links">
+                            {% if project.github_url %}
+                                <a href="{{ project.github_url }}" target="_blank" class="project-link">
+                                    <i class="fab fa-github"></i> Code
+                                </a>
+                            {% endif %}
+                            {% if project.live_demo_url %}
+                                <a href="{{ project.live_demo_url }}" target="_blank" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i> Demo
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="projects-placeholder">
+                    <div class="project-card" data-aos="flip-left">
+                        <div class="project-content">
+                            <h3>Portfolio Website</h3>
+                            <p>A responsive portfolio website built with Django and modern CSS</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Django</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JavaScript</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link">
+                                    <i class="fab fa-github"></i> Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="projects-action" data-aos="fade-up">
+            <a href="{% url 'portfolio:projects' %}" class="btn btn-primary">
+                <i class="fas fa-folder-open"></i> View All Projects
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section class="contact-cta">
+    <div class="container">
+        <div class="cta-content" data-aos="zoom-in">
+            <h2>Let's Work Together</h2>
+            <p>I'm always open to discussing new opportunities and interesting projects.</p>
+            <a href="{% url 'portfolio:contact' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-paper-plane"></i> Get In Touch
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        offset: 100,
+        once: true
+    });
+    
+    // Typing animation for hero subtitle
+    const typingText = document.querySelector('.typing-text');
+    if (typingText) {
+        const text = typingText.textContent;
+        typingText.textContent = '';
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < text.length) {
+                typingText.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        setTimeout(typeWriter, 1000);
+    }
+    
+    // Animate skill progress bars
+    const observerOptions = {
+        threshold: 0.5,
+        rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const progressFills = entry.target.querySelectorAll('.progress-fill');
+                progressFills.forEach(fill => {
+                    const width = fill.getAttribute('data-width');
+                    fill.style.width = width;
+                });
+            }
+        });
+    }, observerOptions);
+    
+    const skillsSection = document.querySelector('.skills');
+    if (skillsSection) {
+        observer.observe(skillsSection);
+    }
+</script>
+{% endblock %}

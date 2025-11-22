@@ -1,0 +1,472 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}About - {{ personal_info.name }}{% endblock %}
+
+{% block content %}
+<section class="about-page">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h1 class="section-title">About Me</h1>
+            <p class="section-subtitle">Get to know AMAN Kumar - CS Student & Developer</p>
+        </div>
+        
+        <div class="about-hero" data-aos="fade-up">
+            <div class="about-hero-content">
+                <div class="about-hero-text">
+                    <h2>Hello! I'm AMAN Kumar</h2>
+                    <p class="lead">{{ personal_info.bio }}</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h3>20</h3>
+                            <p>Years Old</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>3rd</h3>
+                            <p>Year Student</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>{{ skills.count }}+</h3>
+                            <p>Skills</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>{{ featured_projects.count }}+</h3>
+                            <p>Projects</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-hero-image">
+                    {% if personal_info.profile_image %}
+                        <img src="{{ personal_info.profile_image.url }}" alt="{{ personal_info.name }}">
+                    {% else %}
+                        <div class="placeholder-image">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <div class="education-section" data-aos="fade-up">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline">
+                {% for edu in education %}
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>{{ edu.degree }}</h3>
+                        <h4>{{ edu.institution }}</h4>
+                        <p class="timeline-date">
+                            {{ edu.start_date.year }} - {% if edu.current %}Present{% else %}{{ edu.end_date.year }}{% endif %}
+                        </p>
+                        <p class="timeline-location">{{ edu.field_of_study }}</p>
+                        {% if edu.grade %}<p class="timeline-grade">Grade: {{ edu.grade }}</p>{% endif %}
+                        {% if edu.description %}<p>{{ edu.description }}</p>{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Experience Section -->
+        {% if experience %}
+        <div class="experience-section" data-aos="fade-up">
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline">
+                {% for exp in experience %}
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>{{ exp.title }}</h3>
+                        <h4>{{ exp.company }}</h4>
+                        <p class="timeline-date">
+                            {{ exp.start_date|date:"M Y" }} - {% if exp.current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}
+                        </p>
+                        <p class="timeline-location">{{ exp.location }}</p>
+                        <p>{{ exp.description }}</p>
+                        
+                        {% if exp.technologies.all %}
+                        <div class="experience-tech">
+                            {% for tech in exp.technologies.all %}
+                                <span class="tech-tag">{{ tech.name }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Achievements Section -->
+        {% if achievements %}
+        <div class="achievements-section" data-aos="fade-up">
+            <h2 class="section-title">Achievements & Certifications</h2>
+            <div class="achievements-grid">
+                {% for achievement in achievements %}
+                <div class="achievement-card" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0|add:100 }}">
+                    <div class="achievement-icon">
+                        {% if achievement.achievement_type == 'award' %}
+                            <i class="fas fa-trophy"></i>
+                        {% elif achievement.achievement_type == 'certification' %}
+                            <i class="fas fa-certificate"></i>
+                        {% elif achievement.achievement_type == 'competition' %}
+                            <i class="fas fa-medal"></i>
+                        {% else %}
+                            <i class="fas fa-star"></i>
+                        {% endif %}
+                    </div>
+                    <h3>{{ achievement.title }}</h3>
+                    <h4>{{ achievement.organization }}</h4>
+                    <p class="achievement-date">{{ achievement.date|date:"F Y" }}</p>
+                    {% if achievement.description %}<p>{{ achievement.description }}</p>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Skills Overview -->
+        <div class="skills-overview" data-aos="fade-up">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-by-category">
+                {% regroup skills by category as skills_list %}
+                {% for category in skills_list %}
+                <div class="skill-category-section" data-aos="fade-up">
+                    <h3>{{ category.grouper }}</h3>
+                    <div class="skills-grid">
+                        {% for skill in category.list %}
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                {% if skill.icon %}<i class="{{ skill.icon }}"></i>{% endif %}
+                                <span>{{ skill.name }}</span>
+                            </div>
+                            <div class="skill-level">
+                                <div class="skill-progress-bar">
+                                    <div class="skill-progress-fill" data-width="{{ skill.proficiency }}%"></div>
+                                </div>
+                                <span class="skill-percentage">{{ skill.proficiency }}%</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.about-page {
+    padding: 8rem 0 5rem;
+    background: var(--white);
+}
+
+.about-hero-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 5rem;
+}
+
+.about-hero-text .lead {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    color: var(--text-light);
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--light-color);
+    border-radius: var(--border-radius);
+}
+
+.stat-item h3 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.about-hero-image {
+    display: flex;
+    justify-content: center;
+}
+
+.about-hero-image img,
+.placeholder-image {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: var(--shadow);
+}
+
+.placeholder-image {
+    background: var(--light-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: var(--text-light);
+}
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: 2px;
+    height: 100%;
+    background: var(--primary-color);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 4rem;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -20px;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    border: 4px solid var(--white);
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+}
+
+.timeline-content {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.timeline-content h3 {
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.timeline-content h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.timeline-date {
+    color: var(--text-light);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-location,
+.timeline-grade {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.experience-tech {
+    margin-top: 1rem;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.achievement-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.achievement-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.achievement-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.achievement-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.achievement-date {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.skills-by-category {
+    margin-top: 2rem;
+}
+
+.skill-category-section {
+    margin-bottom: 3rem;
+}
+
+.skill-category-section h3 {
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--light-color);
+    border-radius: var(--border-radius);
+}
+
+.skill-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.skill-info i {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.skill-level {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 120px;
+}
+
+.skill-progress-bar {
+    width: 80px;
+    height: 6px;
+    background: var(--white);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.skill-progress-fill {
+    height: 100%;
+    background: var(--primary-gradient);
+    width: 0%;
+    transition: width 1s ease-in-out;
+}
+
+.skill-percentage {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    min-width: 40px;
+}
+
+@media (max-width: 768px) {
+    .about-hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .about-hero-image img,
+    .placeholder-image {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .timeline::before {
+        left: 15px;
+    }
+    
+    .timeline-item {
+        padding-left: 3rem;
+    }
+    
+    .timeline-marker {
+        left: -15px;
+        width: 30px;
+        height: 30px;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        offset: 100,
+        once: true
+    });
+    
+    // Animate skill progress bars
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const progressFills = entry.target.querySelectorAll('.skill-progress-fill');
+                progressFills.forEach(fill => {
+                    const width = fill.getAttribute('data-width');
+                    fill.style.width = width;
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    const skillsSection = document.querySelector('.skills-overview');
+    if (skillsSection) {
+        skillObserver.observe(skillsSection);
+    }
+</script>
+{% endblock %}
